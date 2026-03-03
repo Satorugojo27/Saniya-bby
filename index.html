@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ummuu ❤️ Saniya</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial, sans-serif;
+text-align:center;
+overflow:hidden;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:0.6s;
+padding:20px;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:28px;
+margin-bottom:20px;
+}
+
+h2{
+font-size:18px;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+font-weight:bold;
+background:#ff2e63;
+color:white;
+margin:10px;
+}
+
+#noBtn{
+position:absolute;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="home">
+<h1>Ummuu ❤️ Saniya</h1>
+<h2 id="days"></h2>
+<button onclick="goProposal()">Enter Our Story ✨</button>
+</div>
+
+<div class="screen hidden" id="proposal">
+<h1>Will You Stay With Me Forever? 💍</h1>
+<button onclick="yes()">YES ❤️</button>
+<button id="noBtn" onclick="moveNo()">NO 😜</button>
+</div>
+
+<div class="screen hidden" id="final">
+<h1>You have always been mine 💞</h1>
+<h2>My bby 💖 I love you the most ❤️🫠</h2>
+<h2 id="forever"></h2>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+// Anniversary Counter
+let start = new Date("2025-11-24");
+let now = new Date();
+let diff = Math.floor((now - start)/(1000*60*60*24));
+document.getElementById("days").innerText =
+"Together for " + diff + " days ❤️";
+
+document.getElementById("forever").innerText =
+"And counting forever...";
+
+// Navigation
+function goProposal(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("proposal").classList.remove("hidden");
+}
+
+function yes(){
+document.getElementById("proposal").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+startFireworks();
+}
+
+function moveNo(){
+let btn = document.getElementById("noBtn");
+btn.style.top = Math.random()*70 + "vh";
+btn.style.left = Math.random()*70 + "vw";
+}
+
+// Fireworks (lightweight)
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks(){
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*4+2,
+life:80
+});
+}
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.life--;
+ctx.fillStyle="white";
+ctx.fillRect(p.x,p.y,3,3);
+});
+particles=particles.filter(p=>p.life>0);
+if(particles.length>0) requestAnimationFrame(animate);
+}
+animate();
+}
+
+window.onresize=function(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+</script>
+
+</body>
+</html>
